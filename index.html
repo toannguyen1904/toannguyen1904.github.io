@@ -34,17 +34,20 @@
             <img src="assets/case-banner.jpg" alt="CASE beside an astronaut in the shallow waters of Miller’s planet" width="1280" height="720" fetchpriority="high">
             <span class="wallpaper-label">02 / CASE</span>
         </div>
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Light mode" aria-pressed="false" title="TARS, set light to 100%" hidden>
-            <svg class="tars-icon" viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true">
-                <rect class="tars-slab" x="5.2" y="3" width="3.2" height="22" rx=".5" />
-                <rect class="tars-slab" x="10" y="3" width="3.2" height="22" rx=".5" />
-                <rect class="tars-slab" x="14.8" y="3" width="3.2" height="22" rx=".5" />
-                <rect class="tars-slab" x="19.6" y="3" width="3.2" height="22" rx=".5" />
-                <rect class="tars-display" x="6.6" y="6.5" width="14.8" height="3" rx=".4" stroke="none" />
-            </svg>
-            <span class="theme-label" aria-hidden="true"><span class="theme-caption">Light setting</span><span id="theme-state"><span id="theme-mode">Dark</span> · <span id="theme-level">0%</span></span></span>
-        </button>
-        <div class="wallpaper-caption"><span>IN GOOD COMPANY.</span><span>A LITTLE INSPIRATION FROM INTERSTELLAR</span></div>
+        <div class="wallpaper-caption">
+            <span>IN GOOD COMPANY.</span>
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Light mode" aria-pressed="false" title="TARS, set light to 100%" hidden>
+                <svg class="tars-icon" viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true">
+                    <rect class="tars-slab" x="5.2" y="3" width="3.2" height="22" rx=".5" />
+                    <rect class="tars-slab" x="10" y="3" width="3.2" height="22" rx=".5" />
+                    <rect class="tars-slab" x="14.8" y="3" width="3.2" height="22" rx=".5" />
+                    <rect class="tars-slab" x="19.6" y="3" width="3.2" height="22" rx=".5" />
+                    <rect class="tars-display" x="6.6" y="6.5" width="14.8" height="3" rx=".4" stroke="none" />
+                </svg>
+                <span class="theme-label" aria-hidden="true">Light<span class="theme-label-long"> setting</span> <span id="theme-level">0%</span></span>
+            </button>
+            <span>A LITTLE INSPIRATION FROM INTERSTELLAR</span>
+        </div>
     </header>
 
     <main class="container">
@@ -522,7 +525,6 @@
         function updateThemeToggle(animate) {
             const isLight = document.documentElement.dataset.theme === 'light';
             themeToggle.setAttribute('aria-pressed', String(isLight));
-            document.getElementById('theme-mode').textContent = isLight ? 'Light' : 'Dark';
             themeToggle.title = isLight ? 'TARS, set light to 0%' : 'TARS, set light to 100%';
             if (animate) dialLevel(isLight ? 100 : 0);
             else themeLevel.textContent = isLight ? '100%' : '0%';
