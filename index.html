@@ -1,19 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="dark">
+    <meta name="color-scheme" content="dark light">
     <meta name="theme-color" content="#0a0c0e">
     <meta name="author" content="Toan Nguyen">
     <meta name="description" content="Toan Nguyen - CS PhD Student at USC, researching Robot Learning and Computer Vision">
     <title>Toan Nguyen</title>
     
+    <script>
+        // Apply a saved preference before the page paints.
+        try {
+            if (localStorage.getItem('portfolio-theme') === 'light') {
+                document.documentElement.dataset.theme = 'light';
+                document.querySelector('meta[name="theme-color"]').content = '#f4f1e9';
+            }
+        } catch {}
+    </script>
     <link rel="stylesheet" href="stylesheet.css">
-    <link rel="icon" type="image/png" href="assets/usclogo.png">
+    <link rel="icon" type="image/png" href="assets/blackhole.webp">
 </head>
 
 <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
     <a class="skip-link" href="#profile">Skip to content</a>
     <header class="companion-wallpaper" aria-label="TARS and CASE from Interstellar">
         <div class="wallpaper-panel wallpaper-tars">
@@ -24,6 +34,16 @@
             <img src="assets/case-banner.jpg" alt="CASE beside an astronaut in the shallow waters of Miller’s planet" width="1280" height="720" fetchpriority="high">
             <span class="wallpaper-label">02 / CASE</span>
         </div>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Light mode" aria-pressed="false" title="TARS, set light to 100%" hidden>
+            <svg class="tars-icon" viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true">
+                <rect class="tars-slab" x="5.2" y="3" width="3.2" height="22" rx=".5" />
+                <rect class="tars-slab" x="10" y="3" width="3.2" height="22" rx=".5" />
+                <rect class="tars-slab" x="14.8" y="3" width="3.2" height="22" rx=".5" />
+                <rect class="tars-slab" x="19.6" y="3" width="3.2" height="22" rx=".5" />
+                <rect class="tars-display" x="6.6" y="6.5" width="14.8" height="3" rx=".4" stroke="none" />
+            </svg>
+            <span class="theme-label" aria-hidden="true"><span class="theme-caption">Light setting</span><span id="theme-state"><span id="theme-mode">Dark</span> · <span id="theme-level">0%</span></span></span>
+        </button>
         <div class="wallpaper-caption"><span>IN GOOD COMPANY.</span><span>A LITTLE INSPIRATION FROM INTERSTELLAR</span></div>
     </header>
 
@@ -74,7 +94,7 @@
 
         <div class="work-index">
         <section class="research-section" id="publications" aria-labelledby="publications-title">
-            <div class="work-heading"><h2 id="publications-title">Publications</h2><a href="https://scholar.google.com/citations?user=PhqGEY8AAAAJ">Google Scholar ↗</a></div>
+            <div class="work-heading"><h2 id="publications-title">Publications</h2><a href="https://scholar.google.com/citations?user=PhqGEY8AAAAJ">Google Scholar <span aria-hidden="true">↗</span></a></div>
             <p class="contribution-note">* Equal contribution · † Equal advising</p>
             <div class="publication-rows">
 <article class="publication-card published">
@@ -475,10 +495,98 @@
             </dl>
         </section>
         <footer class="footer">
-            <div class="footer-main"><p>© 2026 Toan Nguyen.</p><a href="#profile">Back to top ↑</a></div>
+            <div class="footer-main"><p>© 2026 Toan Nguyen.</p><a href="#profile">Back to top <span aria-hidden="true">↑</span></a></div>
             <p class="image-credits">Interstellar imagery © Warner Bros. &amp; Paramount Pictures.<br><a href="https://www.wired.com/gallery/interstellar-droids/">TARS image / WIRED</a> · <a href="https://www.geekblast.com.br/2018/06/tars-de-interestelar-existe.html">CASE image / GeekBlast</a></p>
         </footer>
         </div>
     </main>
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeLevel = document.getElementById('theme-level');
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let levelFrame;
+        // Like TARS's humor setting: the readout dials between 0% and 100%.
+        function dialLevel(target) {
+            cancelAnimationFrame(levelFrame);
+            const from = parseInt(themeLevel.textContent, 10) || 0;
+            if (reduceMotion.matches || from === target) { themeLevel.textContent = target + '%'; return; }
+            const start = performance.now();
+            const step = now => {
+                const t = Math.min((now - start) / 450, 1);
+                const eased = 1 - Math.pow(1 - t, 3);
+                themeLevel.textContent = Math.round(from + (target - from) * eased) + '%';
+                if (t < 1) levelFrame = requestAnimationFrame(step);
+            };
+            levelFrame = requestAnimationFrame(step);
+        }
+        function updateThemeToggle(animate) {
+            const isLight = document.documentElement.dataset.theme === 'light';
+            themeToggle.setAttribute('aria-pressed', String(isLight));
+            document.getElementById('theme-mode').textContent = isLight ? 'Light' : 'Dark';
+            themeToggle.title = isLight ? 'TARS, set light to 0%' : 'TARS, set light to 100%';
+            if (animate) dialLevel(isLight ? 100 : 0);
+            else themeLevel.textContent = isLight ? '100%' : '0%';
+        }
+        themeToggle.hidden = false;
+        updateThemeToggle(false);
+        let fadeTimer;
+        themeToggle.addEventListener('click', () => {
+            const root = document.documentElement;
+            const theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+            const swap = () => {
+                root.dataset.theme = theme;
+                document.querySelector('meta[name="theme-color"]').content = theme === 'light' ? '#f4f1e9' : '#0a0c0e';
+                updateThemeToggle(true);
+            };
+            try { localStorage.setItem('portfolio-theme', theme); } catch {}
+            if (reduceMotion.matches) {
+                swap();
+            } else if (document.startViewTransition) {
+                // Crossfade the whole page between themes.
+                document.startViewTransition(swap);
+            } else {
+                // Fallback: briefly transition colors on every element.
+                clearTimeout(fadeTimer);
+                root.classList.add('theme-fading');
+                swap();
+                fadeTimer = setTimeout(() => root.classList.remove('theme-fading'), 700);
+            }
+            themeToggle.classList.remove('is-walking');
+            void themeToggle.offsetWidth;
+            themeToggle.classList.add('is-walking');
+        });
+        themeToggle.addEventListener('animationend', e => {
+            if (e.target.classList.contains('tars-slab')) themeToggle.classList.remove('is-walking');
+        });
+
+        // Fade sections in as they enter view (skipped when reduced motion is preferred).
+        if ('IntersectionObserver' in window && !reduceMotion.matches) {
+            const revealTargets = document.querySelectorAll('.research-directions article, .collaboration-invitation, .work-heading, .publication-card, .service-grid > div');
+            const revealObserver = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('is-visible');
+                    revealObserver.unobserve(entry.target);
+                });
+            }, { rootMargin: '0px 0px -8% 0px' });
+            revealTargets.forEach(el => {
+                const siblings = el.parentElement.matches('.research-directions, .project-grid, .service-grid');
+                if (siblings) el.style.setProperty('--reveal-delay', [...el.parentElement.children].indexOf(el) * 90 + 'ms');
+                el.classList.add('reveal');
+                revealObserver.observe(el);
+            });
+        }
+
+        // Only play preview videos while they are on screen.
+        if ('IntersectionObserver' in window) {
+            const videoObserver = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.play().catch(() => {});
+                    else entry.target.pause();
+                });
+            });
+            document.querySelectorAll('.paper-image-container video').forEach(v => videoObserver.observe(v));
+        }
+    </script>
 </body>
 </html>
