@@ -3,102 +3,88 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#0a0c0e">
     <meta name="author" content="Toan Nguyen">
     <meta name="description" content="Toan Nguyen - CS PhD Student at USC, researching Robot Learning and Computer Vision">
     <title>Toan Nguyen</title>
     
     <link rel="stylesheet" href="stylesheet.css">
     <link rel="icon" type="image/png" href="assets/usclogo.png">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 
 <body>
-    <!-- Dark Mode Toggle -->
-    <button class="dark-mode-toggle" id="darkModeBtn" onclick="toggleDarkMode()" aria-label="Toggle dark mode">
-        <i class="fas fa-sun sun-icon"></i>
-        <i class="fas fa-moon moon-icon"></i>
-    </button>
+    <a class="skip-link" href="#profile">Skip to content</a>
+    <header class="companion-wallpaper" aria-label="TARS and CASE from Interstellar">
+        <div class="wallpaper-panel wallpaper-tars">
+            <img src="assets/tars-banner.jpg" alt="TARS aboard the spacecraft, with brushed-metal panels and illuminated displays" width="1024" height="768" fetchpriority="high">
+            <span class="wallpaper-label">01 / TARS</span>
+        </div>
+        <div class="wallpaper-panel wallpaper-case">
+            <img src="assets/case-banner.jpg" alt="CASE beside an astronaut in the shallow waters of Miller’s planet" width="1280" height="720" fetchpriority="high">
+            <span class="wallpaper-label">02 / CASE</span>
+        </div>
+        <div class="wallpaper-caption"><span>IN GOOD COMPANY.</span><span>A LITTLE INSPIRATION FROM INTERSTELLAR</span></div>
+    </header>
 
     <main class="container">
-        <!-- Hero Section -->
-        <section class="hero">
-            <div class="hero-image">
-                <img src="assets/profile_LA.jpg" alt="Toan Nguyen">
-            </div>
-            <div class="hero-content">
-                <h1 class="hero-name">
-                    <span class="accent-underline">Toan</span> Nguyen
-                </h1>
-                <p class="hero-title">tientoan [at] usc [dot] edu</p>
-                
-                <div class="social-links">
-                    <!-- <a href="./assets/CV.pdf" title="CV" aria-label="Download CV">
-                        <i class="fas fa-file-alt"></i>
-                    </a> -->
-                    <a href="https://scholar.google.com/citations?user=PhqGEY8AAAAJ" title="Google Scholar" aria-label="Google Scholar Profile">
-                        <i class="fas fa-graduation-cap"></i>
-                    </a>
-                    <a href="https://github.com/toannguyen1904" title="GitHub" aria-label="GitHub Profile">
-                        <i class="fab fa-github"></i>
-                    </a>
-                    <a href="https://x.com/ToanNguyenCS" title="X" aria-label="X Profile">
-                        <i class="fab fa-x-twitter"></i>
-                    </a>
-                    <a href="https://www.linkedin.com/in/toannguyen1904/" title="LinkedIn" aria-label="LinkedIn Profile">
-                        <i class="fab fa-linkedin"></i>
-                    </a>
+        <section class="introduction" id="profile" aria-labelledby="profile-name">
+            <div class="profile-header">
+                <div class="profile-identity">
+                    <p class="profile-eyebrow">ROBOT LEARNING · UNIVERSITY OF SOUTHERN CALIFORNIA</p>
+                    <h1 id="profile-name">Toan <em>Nguyen</em></h1>
+                    <p class="profile-purpose">Building robots that can do more —<br>and that we can trust to do it.</p>
+                    <nav class="profile-links" aria-label="Contact and research profiles">
+                        <a href="mailto:tientoan@usc.edu">tientoan@usc.edu <span aria-hidden="true">↗</span></a>
+                        <a href="https://scholar.google.com/citations?user=PhqGEY8AAAAJ">Scholar <span aria-hidden="true">↗</span></a>
+                        <a href="https://github.com/toannguyen1904">GitHub <span aria-hidden="true">↗</span></a>
+                        <a href="https://www.linkedin.com/in/toannguyen1904/">LinkedIn <span aria-hidden="true">↗</span></a>
+                        <a href="https://x.com/ToanNguyenCS">X <span aria-hidden="true">↗</span></a>
+                    </nav>
                 </div>
+                <img class="profile-portrait" src="assets/profile_LA.jpg" alt="Toan Nguyen in Los Angeles" width="220" height="254">
             </div>
+
+            <div class="profile-bio">
+                <p>I am a CS Ph.D. student at the <a href="https://www.usc.edu/">University of Southern California</a>, where I started in Fall 2025. I am co-advised by <a href="https://yuewang.xyz/">Prof. Yue Wang</a> and <a href="https://danielseita.github.io/">Prof. Daniel Seita</a>.</p>
+                <p>Previously, I was an AI Resident at the <a href="https://fptsoftware.com/">FPT AI Center</a>. I graduated from <a href="https://en.hcmus.edu.vn/">Ho Chi Minh City University of Science</a>. I’m interested in building capable, adaptable robots that work safely alongside people.</p>
+            </div>
+
+            <div class="research-heading"><h2>What I’m working on</h2></div>
+            <div class="research-directions">
+                <article>
+                    <span class="direction-index">01 / ACT</span>
+                    <h3>Humanoid <br>loco-manipulation</h3>
+                    <p>Whole-body policies that exploit the humanoid form factor to perform challenging tasks in diverse environments.</p>
+                </article>
+                <article>
+                    <span class="direction-index">02 / UNDERSTAND</span>
+                    <h3>Long-context <br>robot learning</h3>
+                    <p>In-context imitation learning, reasoning, progress tracking, and self-correction in complex, long-horizon tasks.</p>
+                </article>
+                <article>
+                    <span class="direction-index">03 / TRUST</span>
+                    <h3>Robot <br>safety</h3>
+                    <p>Robots that work safely and reliably alongside humans in unstructured, open-world environments.</p>
+                </article>
+            </div>
+
+            <a class="collaboration-invitation" href="mailto:tientoan@usc.edu"><span>Feel free to reach out if you'd like to discuss ideas or explore collaboration opportunities!</span><span aria-hidden="true">↗</span></a>
         </section>
 
-        <!-- Bio Section -->
-        <section class="bio">
-            <!-- <p class="bio-text">
-                <strong>Email:</strong> tientoan [at] usc [dot] edu
-            </p> -->
-
-            <p class="bio-text">
-                I am a CS Ph.D. student at the 
-                <a href="https://www.usc.edu/">University of Southern California</a>, started in Fall 2025. I am co-advised by <a href="https://yuewang.xyz/">Prof. Yue Wang</a> and 
-                <a href="https://danielseita.github.io/">Prof. Daniel Seita</a>. Prior to joining USC, I was an AI Resident at the <a href="https://fptsoftware.com/">FPT AI Center</a>. 
-                I graduated from 
-                <a href="https://en.hcmus.edu.vn/">Ho Chi Minh City University of Science</a>.
-            </p>
-        
-            <div class="bio-highlight">
-                Nowadays, I'm particularly interested in:
-                <ul class="bio-list">
-                    <li><strong>Humanoid loco-manipulation:</strong> Developing whole-body loco-manipulation policies that exploit the humanoid form factor to perform challenging tasks in diverse environments.</li>
-                    <li><strong>Long-context robot learning:</strong> Enabling in-context imitation learning and robots that can reason, track progress, and self-correct in complex and long-horizon tasks.</li>
-                    <li><strong>Robot Safety:</strong> Robots that work safely and reliably alongside humans in unstructured open-world environments.</li>
-                </ul>
-
-            </div>
-
-            <p class="bio-text" style="color: var(--accent); font-weight: 500;">Feel free to reach out if you'd like to discuss ideas or explore collaboration opportunities!</p>
-            
-            <!-- <div class="bio-highlight">
-                <p>
-                    I'm interested in anything that helps robots become more capable, generalizable, and trustworthy. 
-                    My goal is to make robots not just perform tasks, but truly understand the world they act in.
-                </p>
-            </div> -->
-        </section>
-
-        <!-- Publications Section -->
-        <section class="section">
-            <div class="section-header">
-                <h2 class="section-title">Publications</h2>
-                <p class="section-note">* Equal contribution &nbsp;&nbsp; &dagger; Equal advising</p>
-            </div>
-            
-            <div class="publications-grid">
-                <!-- Publication 0: HOTICE -->
-                <article class="publication-card published animate-on-scroll">
+        <div class="work-index">
+        <section class="research-section" id="publications" aria-labelledby="publications-title">
+            <div class="work-heading"><h2 id="publications-title">Publications</h2><a href="https://scholar.google.com/citations?user=PhqGEY8AAAAJ">Google Scholar ↗</a></div>
+            <p class="contribution-note">* Equal contribution · † Equal advising</p>
+            <div class="publication-rows">
+<article class="publication-card published">
                     <div class="paper-image-container">
-                        <img src="assets/hotice.png" alt="HOTICE paper visualization">
+                        <img loading="lazy" src="assets/hotice.png" alt="HOTICE paper visualization">
                     </div>
                     <div class="paper-content">
+                        <div class="paper-meta">
+                            <span class="venue-badge">Under Submission</span>
+                        </div>
                         <h3 class="paper-title">HOTICE: Whole-Body Humanoid Object Transportation in Cluttered Environments</h3>
                         <p class="paper-authors">
                             <strong>Toan Nguyen</strong>,
@@ -107,22 +93,20 @@
                             Yue Wang&dagger;,
                             Daniel Seita&dagger;
                         </p>
-                        <div class="paper-meta">
-                            <span class="venue-badge">Under Submission</span>
-                        </div>
                         <div class="paper-links">
-                            <a href="assets/hotice.pdf">✦ Paper</a>
-                            <a href="https://hotice2027.github.io/">↗ Website</a>
+                            <a href="assets/hotice.pdf">Paper</a>
+                            <a href="https://hotice2027.github.io/">Website</a>
                         </div>
                     </div>
                 </article>
-
-                <!-- Publication 0.5: VLA Safety Survey -->
-                <article class="publication-card published animate-on-scroll">
+<article class="publication-card published">
                     <div class="paper-image-container">
-                        <img src="assets/robot_safety.png" alt="Safety paper visualization">
+                        <img loading="lazy" src="assets/robot_safety.png" alt="Safety paper visualization">
                     </div>
                     <div class="paper-content">
+                        <div class="paper-meta">
+                            <span class="venue-badge">Preprint</span>
+                        </div>
                         <h3 class="paper-title">Towards Human-Centered Safety in Vision-Language-Action Robot Control: A Survey and Outlook</h3>
                         <p class="paper-authors">
                             Nhat Chung*,
@@ -145,25 +129,22 @@
                             Daniel Seita,
                             Ivor Tsang
                         </p>
-                        <div class="paper-meta">
-                            <span class="venue-badge">Preprint</span>
-                        </div>
                         <div class="paper-links">
-                            <a href="https://www.preprints.org/manuscript/202610.2762">✦ Paper</a>
-                            <a href="https://human-centered-vla.github.io/">↗ Website</a>
+                            <a href="https://www.preprints.org/manuscript/202610.2762">Paper</a>
+                            <a href="https://human-centered-vla.github.io/">Website</a>
                         </div>
                     </div>
                 </article>
-
-                <!-- Publication 1: ICLR -->
-                <article class="publication-card published animate-on-scroll">
+<article class="publication-card published">
                     <div class="paper-image-container">
-                        <video autoplay loop playsinline muted preload="metadata">
-                            <source src="assets/iclr.mp4" type="video/mp4">
-                            <source src="assets/iclr.mov" type="video/quicktime">
+                        <video autoplay loop playsinline muted preload="metadata" poster="assets/previews/iclr-loop.jpg">
+                            <source src="assets/iclr-loop.mp4" type="video/mp4">
                         </video>
                     </div>
                     <div class="paper-content">
+                        <div class="paper-meta">
+                            <span class="venue-badge tier1">IROS 2026</span>
+                        </div>
                         <h3 class="paper-title">ICLR: In-Context Imitation Learning with Visual Reasoning</h3>
                         <p class="paper-authors">
                             <strong>Toan Nguyen</strong>,
@@ -173,23 +154,21 @@
                             Daniel Seita&dagger;,
                             Yue Wang&dagger;
                         </p>
-                        <div class="paper-meta">
-                            <span class="venue-badge tier1">IROS 2026</span>
-                        </div>
                         <div class="paper-links">
-                            <a href="https://arxiv.org/abs/2603.07530">✦ Paper</a>
-                            <a href="./ICLR/">↗ Website</a>
-                            <a href="https://github.com/toannguyen1904/ICLR">⌘ Code</a>
+                            <a href="https://arxiv.org/abs/2603.07530">Paper</a>
+                            <a href="./ICLR/">Website</a>
+                            <a href="https://github.com/toannguyen1904/ICLR">Code</a>
                         </div>
                     </div>
                 </article>
-
-                <!-- Publication 2: RobotDesign1M -->
-                <article class="publication-card published animate-on-scroll">
+<article class="publication-card published">
                     <div class="paper-image-container">
-                        <img src="assets/robodesign.png" alt="RobotDesign1M paper visualization">
+                        <img loading="lazy" src="assets/robodesign.png" alt="RobotDesign1M paper visualization">
                     </div>
                     <div class="paper-content">
+                        <div class="paper-meta">
+                            <span class="venue-badge tier1">IROS 2026</span>
+                        </div>
                         <h3 class="paper-title">RobotDesign1M: A Large-scale Dataset for Robot Design Understanding</h3>
                         <p class="paper-authors">
                             Tri Le,
@@ -202,25 +181,23 @@
                             Tung Duc Ta,
                             Anh Nguyen
                         </p>
-                        <div class="paper-meta">
-                            <span class="venue-badge tier1">IROS 2026</span>
-                        </div>
                         <div class="paper-links">
-                            <a href="https://arxiv.org/pdf/2503.06796">✦ Paper</a>
-                            <a href="https://airvlab.github.io/robotdesign1m/">↗ Website</a>
-                            <a href="https://huggingface.co/datasets/Fsoft-AIC/RobotDesign1M">⛁ Dataset</a>
+                            <a href="https://arxiv.org/pdf/2503.06796">Paper</a>
+                            <a href="https://airvlab.github.io/robotdesign1m/">Website</a>
+                            <a href="https://huggingface.co/datasets/Fsoft-AIC/RobotDesign1M">Dataset</a>
                         </div>
                     </div>
                 </article>
-
-                <!-- Publication 3: SlotVLA -->
-                <article class="publication-card published animate-on-scroll">
+<article class="publication-card published">
                     <div class="paper-image-container">
-                        <video autoplay loop playsinline muted>
+                        <video autoplay loop playsinline muted preload="metadata" poster="assets/previews/slot_vla.jpg">
                             <source src="assets/slot_vla.mp4" type="video/mp4">
                         </video>
                     </div>
                     <div class="paper-content">
+                        <div class="paper-meta">
+                            <span class="venue-badge tier1">ICRA 2026</span>
+                        </div>
                         <h3 class="paper-title">SlotVLA: Towards Modeling of Object-Relation Representations in Robotic Manipulation</h3>
                         <p class="paper-authors">
                             Taisei Hanyu*,
@@ -237,23 +214,21 @@
                             Anh Nguyen,
                             Ngan Le
                         </p>
-                        <div class="paper-meta">
-                            <span class="venue-badge tier1">ICRA 2026</span>
-                        </div>
                         <div class="paper-links">
-                            <a href="https://arxiv.org/abs/2511.06754v1">✦ Paper</a>
-                            <a href="https://slot-vla.github.io/">↗ Website</a>
-                            <a href="https://github.com/slot-vla/slot-vla">⌘ Code</a>
+                            <a href="https://arxiv.org/abs/2511.06754v1">Paper</a>
+                            <a href="https://slot-vla.github.io/">Website</a>
+                            <a href="https://github.com/slot-vla/slot-vla">Code</a>
                         </div>
                     </div>
                 </article>
-
-                <!-- Publication 2: RoboMemo -->
-                <article class="publication-card published animate-on-scroll">
+<article class="publication-card published">
                     <div class="paper-image-container">
-                        <img src="assets/robomemo.png" alt="RoboMemo paper visualization">
+                        <img loading="lazy" src="assets/robomemo.png" alt="RoboMemo paper visualization">
                     </div>
                     <div class="paper-content">
+                        <div class="paper-meta">
+                            <span class="venue-badge tier1">AAAI 2026</span>
+                        </div>
                         <h3 class="paper-title">Rethinking Progression of Memory State in Robotic Manipulation: An Object-Centric Perspective</h3>
                         <p class="paper-authors">
                             Nhat Chung*,
@@ -269,25 +244,24 @@
                             Anh Nguyen,
                             Ngan Le
                         </p>
-                        <div class="paper-meta">
-                            <span class="venue-badge tier1">AAAI 2026</span>
-                        </div>
                         <div class="paper-links">
-                            <a href="https://www.arxiv.org/abs/2511.11478">✦ Paper</a>
-                            <a href="https://libero-mem.github.io/">↗ Project</a>
-                            <a href="https://github.com/libero-mem">⌘ Code</a>
+                            <a href="https://www.arxiv.org/abs/2511.11478">Paper</a>
+                            <a href="https://libero-mem.github.io/">Project</a>
+                            <a href="https://github.com/libero-mem">Code</a>
                         </div>
                     </div>
                 </article>
-
-                <!-- Publication 3: LGrasp6D -->
-                <article class="publication-card published animate-on-scroll">
+<article class="publication-card published">
                     <div class="paper-image-container">
-                        <video autoplay loop playsinline muted>
+                        <video autoplay loop playsinline muted preload="metadata" poster="assets/previews/lgrasp6d.jpg">
                             <source src="assets/lgrasp6d.mp4" type="video/mp4">
                         </video>
                     </div>
                     <div class="paper-content">
+                        <div class="paper-meta">
+                            <span class="venue-badge tier1">ECCV 2024</span>
+                            <span class="award-badge oral">Oral Presentation</span>
+                        </div>
                         <h3 class="paper-title">Language-Driven 6-DoF Grasp Detection Using Negative Prompt Guidance</h3>
                         <p class="paper-authors">
                             <strong>Toan Nguyen</strong>,
@@ -300,24 +274,21 @@
                             Thieu Vo,
                             Anh Nguyen
                         </p>
-                        <div class="paper-meta">
-                            <span class="venue-badge tier1">ECCV 2024</span>
-                            <span class="award-badge oral">🏆 ORAL PRESENTATION</span>
-                        </div>
                         <div class="paper-links">
-                            <a href="https://arxiv.org/abs/2407.13842">✦ Paper</a>
-                            <a href="https://airvlab.github.io/grasp-anything/">↗ Project</a>
-                            <a href="https://github.com/Fsoft-AIC/Language-Driven-6-DoF-Grasp-Detection-Using-Negative-Prompt-Guidance">⌘ Code</a>
+                            <a href="https://arxiv.org/abs/2407.13842">Paper</a>
+                            <a href="https://airvlab.github.io/grasp-anything/">Project</a>
+                            <a href="https://github.com/Fsoft-AIC/Language-Driven-6-DoF-Grasp-Detection-Using-Negative-Prompt-Guidance">Code</a>
                         </div>
                     </div>
                 </article>
-
-                <!-- Publication 3: HabiCrowd -->
-                <article class="publication-card published animate-on-scroll">
+<article class="publication-card published">
                     <div class="paper-image-container">
-                        <img src="assets/habicrowd.gif" alt="HabiCrowd paper visualization">
+                        <img loading="lazy" src="assets/habicrowd.gif" alt="HabiCrowd paper visualization">
                     </div>
                     <div class="paper-content">
+                        <div class="paper-meta">
+                            <span class="venue-badge tier1">IROS 2024</span>
+                        </div>
                         <h3 class="paper-title">HabiCrowd: A High Performance Simulator for Crowd-Aware Visual Navigation</h3>
                         <p class="paper-authors">
                             An Vuong,
@@ -329,25 +300,23 @@
                             Thieu Vo,
                             Anh Nguyen
                         </p>
-                        <div class="paper-meta">
-                            <span class="venue-badge tier1">IROS 2024</span>
-                        </div>
                         <div class="paper-links">
-                            <a href="https://arxiv.org/abs/2306.11377">✦ Paper</a>
-                            <a href="https://habicrowd.github.io/">↗ Project</a>
-                            <a href="https://github.com/Fsoft-AIC/HabiCrowd">⌘ Code</a>
+                            <a href="https://arxiv.org/abs/2306.11377">Paper</a>
+                            <a href="https://habicrowd.github.io/">Project</a>
+                            <a href="https://github.com/Fsoft-AIC/HabiCrowd">Code</a>
                         </div>
                     </div>
                 </article>
-
-                <!-- Publication 4: 3DAPNet -->
-                <article class="publication-card published animate-on-scroll">
+<article class="publication-card published">
                     <div class="paper-image-container">
-                        <video autoplay loop playsinline muted>
+                        <video autoplay loop playsinline muted preload="metadata" poster="assets/previews/threedapnet.jpg">
                             <source src="assets/threedapnet.mp4" type="video/mp4">
                         </video>
                     </div>
                     <div class="paper-content">
+                        <div class="paper-meta">
+                            <span class="venue-badge tier1">ICRA 2024</span>
+                        </div>
                         <h3 class="paper-title">Language-Conditioned Affordance-Pose Detection in 3D Point Clouds</h3>
                         <p class="paper-authors">
                             <strong>Toan Nguyen</strong>,
@@ -360,23 +329,21 @@
                             Bac Le,
                             Anh Nguyen
                         </p>
-                        <div class="paper-meta">
-                            <span class="venue-badge tier1">ICRA 2024</span>
-                        </div>
                         <div class="paper-links">
-                            <a href="https://arxiv.org/abs/2309.10911">✦ Paper</a>
-                            <a href="https://3dapnet.github.io/">↗ Project</a>
-                            <a href="https://github.com/Fsoft-AIC/Language-Conditioned-Affordance-Pose-Detection-in-3D-Point-Clouds">⌘ Code</a>
+                            <a href="https://arxiv.org/abs/2309.10911">Paper</a>
+                            <a href="https://3dapnet.github.io/">Project</a>
+                            <a href="https://github.com/Fsoft-AIC/Language-Conditioned-Affordance-Pose-Detection-in-3D-Point-Clouds">Code</a>
                         </div>
                     </div>
                 </article>
-
-                <!-- Publication 5: OpenKD -->
-                <article class="publication-card published animate-on-scroll">
+<article class="publication-card published">
                     <div class="paper-image-container">
-                        <img src="assets/openkd.png" alt="OpenKD paper visualization">
+                        <img loading="lazy" src="assets/openkd.png" alt="OpenKD paper visualization">
                     </div>
                     <div class="paper-content">
+                        <div class="paper-meta">
+                            <span class="venue-badge tier1">ICRA 2024</span>
+                        </div>
                         <h3 class="paper-title">Open-Vocabulary Affordance Detection using Knowledge Distillation and Text-Point Correlation</h3>
                         <p class="paper-authors">
                             Tuan Vo,
@@ -387,24 +354,22 @@
                             Thieu Vo,
                             Anh Nguyen
                         </p>
-                        <div class="paper-meta">
-                            <span class="venue-badge tier1">ICRA 2024</span>
-                        </div>
                         <div class="paper-links">
-                            <a href="https://arxiv.org/abs/2309.10932">✦ Paper</a>
-                            <a href="https://github.com/Fsoft-AIC/Open-Vocabulary-Affordance-Detection-using-Knowledge-Distillation-and-Text-Point-Correlation">⌘ Code</a>
+                            <a href="https://arxiv.org/abs/2309.10932">Paper</a>
+                            <a href="https://github.com/Fsoft-AIC/Open-Vocabulary-Affordance-Detection-using-Knowledge-Distillation-and-Text-Point-Correlation">Code</a>
                         </div>
                     </div>
                 </article>
-
-                <!-- Publication 6: LangScene -->
-                <article class="publication-card published animate-on-scroll">
+<article class="publication-card published">
                     <div class="paper-image-container">
-                        <video autoplay loop playsinline muted>
+                        <video autoplay loop playsinline muted preload="metadata" poster="assets/previews/langscene.jpg">
                             <source src="assets/langscene.mp4" type="video/mp4">
                         </video>
                     </div>
                     <div class="paper-content">
+                        <div class="paper-meta">
+                            <span class="venue-badge tier1">NeurIPS 2023</span>
+                        </div>
                         <h3 class="paper-title">Language-Driven Scene Synthesis Using Multi-Conditional Diffusion Model</h3>
                         <p class="paper-authors">
                             An Vuong,
@@ -415,25 +380,25 @@
                             Thieu Vo,
                             Anh Nguyen
                         </p>
-                        <div class="paper-meta">
-                            <span class="venue-badge tier1">NeurIPS 2023</span>
-                        </div>
                         <div class="paper-links">
-                            <a href="https://arxiv.org/abs/2310.15948">✦ Paper</a>
-                            <a href="https://lang-scene-synth.github.io/">↗ Project</a>
-                            <a href="https://github.com/andvg3/LSDM">⌘ Code</a>
+                            <a href="https://arxiv.org/abs/2310.15948">Paper</a>
+                            <a href="https://lang-scene-synth.github.io/">Project</a>
+                            <a href="https://github.com/andvg3/LSDM">Code</a>
                         </div>
                     </div>
                 </article>
-
-                <!-- Publication 7: OpenAD -->
-                <article class="publication-card published animate-on-scroll">
+<article class="publication-card published">
                     <div class="paper-image-container">
-                        <video autoplay loop playsinline muted>
+                        <video autoplay loop playsinline muted preload="metadata" poster="assets/previews/openad.jpg">
                             <source src="assets/openad.mp4" type="video/mp4">
                         </video>
                     </div>
                     <div class="paper-content">
+                        <div class="paper-meta">
+                            <span class="venue-badge tier1">IROS 2023</span>
+                            <span class="award-badge best-paper">Best Paper Finalist</span>
+                            <span class="award-badge best-paper">Best Student Paper Finalist</span>
+                        </div>
                         <h3 class="paper-title">Open-Vocabulary Affordance Detection in 3D Point Clouds</h3>
                         <p class="paper-authors">
                             <strong>Toan Nguyen</strong>,
@@ -444,32 +409,20 @@
                             Ngan Le,
                             Anh Nguyen
                         </p>
-                        <div class="paper-meta">
-                            <span class="venue-badge tier1">IROS 2023</span>
-                            <span class="award-badge best-paper">🏅 BEST PAPER FINALIST</span>
-                            <span class="award-badge best-paper">🎓 BEST STUDENT PAPER FINALIST</span>
-                        </div>
                         <div class="paper-links">
-                            <a href="https://arxiv.org/abs/2303.02401">✦ Paper</a>
-                            <a href="https://openad2023.github.io/">↗ Project</a>
-                            <a href="https://github.com/Fsoft-AIC/OpenAD">⌘ Code</a>
+                            <a href="https://arxiv.org/abs/2303.02401">Paper</a>
+                            <a href="https://openad2023.github.io/">Project</a>
+                            <a href="https://github.com/Fsoft-AIC/OpenAD">Code</a>
                         </div>
                     </div>
                 </article>
             </div>
         </section>
-
-        <!-- Other Projects Section -->
-        <section class="section">
-            <div class="section-header">
-                <h2 class="section-title">Other Projects</h2>
-            </div>
-            
-            <div class="publications-grid">
-                <!-- Project 1: Active Perception with VLMs -->
-                <article class="publication-card project animate-on-scroll">
+        <section class="projects-section" id="projects" aria-labelledby="projects-title">
+            <div class="work-heading"><h2 id="projects-title">Projects</h2></div>
+            <div class="project-grid"><article class="publication-card project">
                     <div class="paper-image-container">
-                        <video autoplay loop playsinline muted>
+                        <video autoplay loop playsinline muted preload="metadata" poster="assets/previews/active_perception.jpg">
                             <source src="assets/active_perception.mp4" type="video/mp4">
                         </video>
                     </div>
@@ -480,15 +433,12 @@
                             We developed an active perception system leveraging vision-language models on a Dexmate Vega humanoid.
                         </p>
                         <div class="paper-links">
-                            <a href="https://www.youtube.com/watch?v=1JOZzh8q0K4" target="_blank">▶ Video</a>
+                            <a href="https://www.youtube.com/watch?v=1JOZzh8q0K4" target="_blank" rel="noopener noreferrer">Video</a>
                         </div>
                     </div>
-                </article>
-
-                <!-- Project 2: 3D Policy Learning -->
-                <article class="publication-card project animate-on-scroll">
+                </article><article class="publication-card project">
                     <div class="paper-image-container">
-                        <img src="assets/3d_policy.png" alt="3D Policy Learning with 3D Foundation Models">
+                        <img loading="lazy" src="assets/3d_policy.png" alt="3D Policy Learning with 3D Foundation Models">
                     </div>
                     <div class="paper-content">
                         <p class="project-course">USC CSCI 699 - Robot Learning - Fall 2025</p>
@@ -497,15 +447,12 @@
                             We leveraged 3D foundation models to reconstruct rich 3D scene representations for policy learning on an SO-100 robot arm, eliminating the need for expensive depth sensors.
                         </p>
                         <div class="paper-links">
-                            <a href="assets/699_3D_Robot_Learning.pdf" target="_blank">✦ Technical Report</a>
+                            <a href="assets/699_3D_Robot_Learning.pdf" target="_blank" rel="noopener noreferrer">Technical Report</a>
                         </div>
                     </div>
-                </article>
-
-                <!-- Project 3: VLM as a Judge -->
-                <article class="publication-card project animate-on-scroll">
+                </article><article class="publication-card project">
                     <div class="paper-image-container">
-                        <img src="assets/vlmjudge.png" alt="Vision-Language Model as a Judge for Robot Policy A/B Evaluation">
+                        <img loading="lazy" src="assets/vlmjudge.png" alt="Vision-Language Model as a Judge for Robot Policy A/B Evaluation">
                     </div>
                     <div class="paper-content">
                         <p class="project-course">USC CSCI 662 - Advanced Natural Language Processing - Spring 2026</p>
@@ -514,86 +461,24 @@
                             We used vision-language models as automated judges to perform pairwise A/B comparisons of robot policy rollouts, offering a scalable alternative to human evaluation.
                         </p>
                         <div class="paper-links">
-                            <a href="assets/CSCI_662_Advanced_NLP.pdf" target="_blank">✦ Technical Report</a>
+                            <a href="assets/CSCI_662_Advanced_NLP.pdf" target="_blank" rel="noopener noreferrer">Technical Report</a>
                         </div>
                     </div>
-                </article>
-            </div>
+                </article></div>
         </section>
-
-        <!-- Professional Services Section -->
-        <section class="section">
-            <div class="section-header">
-                <h2 class="section-title">Professional Services</h2>
-            </div>
-            
-            <div class="services-card">
-                <ul>
-                    <li><b>Teaching Assistant:</b> USC CSCI 102 - Introduction to Programming Fall 2026</li>
-                    <li><b>Conference Reviewer:</b> RSS, ICRA, IROS, ECCV </li>
-                    <li><b>Journal Reviewer:</b> RA-L, T-RL</li>
-                    <li><b>Organizer:</b> URoS - USC robotics reading group and seminar series</li>
-                </ul>
-            </div>
+        <section class="service-section" id="service" aria-labelledby="service-title">
+            <div class="work-heading"><h2 id="service-title">Service</h2></div>
+            <dl class="service-grid">
+                <div><dt>Teaching</dt><dd><strong>Teaching Assistant</strong><br>USC CSCI 102 · Introduction to Programming<br><span>Fall 2026</span></dd></div>
+                <div><dt>Reviewing</dt><dd><strong>Conferences</strong><br>RSS · ICRA · IROS · ECCV<br><strong>Journals</strong><br>RA-L · T-RL</dd></div>
+                <div><dt>Community</dt><dd><strong>Organizer · URoS</strong><br>USC robotics reading group and seminar series</dd></div>
+            </dl>
         </section>
-
-        <!-- Footer -->
         <footer class="footer">
-            <p>© 2026 Toan Nguyen.</p>
+            <div class="footer-main"><p>© 2026 Toan Nguyen.</p><a href="#profile">Back to top ↑</a></div>
+            <p class="image-credits">Interstellar imagery © Warner Bros. &amp; Paramount Pictures.<br><a href="https://www.wired.com/gallery/interstellar-droids/">TARS image / WIRED</a> · <a href="https://www.geekblast.com.br/2018/06/tars-de-interestelar-existe.html">CASE image / GeekBlast</a></p>
         </footer>
+        </div>
     </main>
-
-    <script>
-        // Dark mode toggle functionality
-        function toggleDarkMode() {
-            document.body.classList.toggle('dark-mode');
-            
-            // Save preference to localStorage
-            if (document.body.classList.contains('dark-mode')) {
-                localStorage.setItem('darkMode', 'enabled');
-            } else {
-                localStorage.setItem('darkMode', 'disabled');
-            }
-        }
-
-        // Apply dark mode on page load (check localStorage first, then time-based)
-        window.addEventListener('DOMContentLoaded', (event) => {
-            const savedMode = localStorage.getItem('darkMode');
-            
-            if (savedMode === 'enabled') {
-                document.body.classList.add('dark-mode');
-            } else if (savedMode === 'disabled') {
-                document.body.classList.remove('dark-mode');
-            } else {
-                // No saved preference - use time-based default
-                const hour = new Date().getHours();
-                const isDarkTime = hour >= 19 || hour < 7;
-                if (isDarkTime) {
-                    document.body.classList.add('dark-mode');
-                }
-            }
-        });
-
-        // Intersection Observer for scroll animations
-        const observerOptions = {
-            root: null,
-            rootMargin: '0px',
-            threshold: 0.1
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
-
-        // Observe all elements with animate-on-scroll class
-        document.querySelectorAll('.animate-on-scroll').forEach(el => {
-            observer.observe(el);
-        });
-    </script>
 </body>
 </html>
